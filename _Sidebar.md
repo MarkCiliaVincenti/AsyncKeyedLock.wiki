@@ -1,3 +1,4 @@
 - [[Home]]
 - [[Installation]]
 - [[How to use]]
+  - [[How to use#dependency-injection]]
