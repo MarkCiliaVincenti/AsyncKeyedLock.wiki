@@ -1,4 +1,4 @@
 - [[Home]]
 - [[Installation]]
 - [[How to use]]
-  - [[How to use#Dependency Injection]]
+  - [Dependency Injection](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use#dependency-injection)
