@@ -1,8 +1,8 @@
 # My menu
-* [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
+* [Home][Home]
+* [Installation][Installation]
+* [How to use][How-to-use]
 
-[home]: https://github.com/myproject/wiki/Home
-[techdocs]: https://github.com/myproject/wiki/Technical-documentation
-[usermanual]: https://github.com/myproject/wiki/User-manual
+[Home]: https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki
+[Installation]: https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/Installation
+[How-to-use]: https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use
