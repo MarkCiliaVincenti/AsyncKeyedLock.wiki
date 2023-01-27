@@ -33,3 +33,69 @@ var asyncKeyedLocker2 = new AsyncKeyedLocker<string>(o => o.MaxCount = 2);
 ```
 
 There are also AsyncKeyedLocker<TKey>() constructors which accept the parameters of ConcurrentDictionary, namely the concurrency level, the capacity and the IEqualityComparer<TKey> to use.
+
+Whenever a lock needs to be acquired for a key that is not currently being processed, an `AsyncKeyedLockReleaser` object needs to exist for that key and added to a `ConcurrentDictionary`. In order to reduce allocations having to create objects only to dispose of them shortly after, `AsyncKeyedLock` allows for object pooling. Whenever a new key is needed, it is taken from the pool (rather than created from scratch). If the pool is empty, a new object is created. This means that the pool will not throttle or limit the number of keys being concurrently processed. Once a key is no longer in use, the `AsyncKeyedLockReleaser` object is returned back to the pool, unless the pool is already full up.
+
+Usage of the pool can lead to big performance gains, but it can also very easily lead to inferior performance. If the pool is too small, the benefit from using the pool might be outweighed by the extra overhead from the pool itself. If, on the other hand, the pool is too big, then that's a number of objects in memory for nothing, consuming memory.
+
+It is recommended to run benchmarks and tests if you intend on using pooling to make sure that you choose an optimal pool size.
+
+Setting the pool size can be done via the `AsyncKeyedLockOptions` in one of the overloaded constructors, such as this:
+
+```csharp
+// using AsyncKeyedLockOptions
+var asyncKeyedLocker1 = new AsyncKeyedLocker<string>(new AsyncKeyedLockOptions(poolSize: 100));
+
+// using Action<AsyncKeyedLockOptions>
+var asyncKeyedLocker2 = new AsyncKeyedLocker<string>(o => o.PoolSize = 100);
+```
+
+You can also set the initial pool fill (by default this is set to the pool size):
+
+```csharp
+// using AsyncKeyedLockOptions
+var asyncKeyedLocker = new AsyncKeyedLocker<string>(new AsyncKeyedLockOptions(poolSize: 100, poolInitialFill: 50));
+
+// using Action<AsyncKeyedLockOptions>
+var asyncKeyedLocker = new AsyncKeyedLocker<string>(o =>
+{
+	o.PoolSize = 100;
+	o.PoolInitialFill = 50;
+});
+```
+
+### Locking
+```csharp
+// without cancellation token
+using (await asyncKeyedLocker.LockAsync(myObject))
+{
+	...
+}
+
+// with cancellation token
+using (await asyncKeyedLocker.LockAsync(myObject, cancellationToken))
+{
+	...
+}
+```
+
+You can also use timeouts with overloaded methods to set the maximum time to wait, either in milliseconds or as a `TimeSpan`.
+
+In the case you need to use timeouts to instead give up if unable to obtain a lock by a certain amount of time, you can also use `TryLockAsync` methods which will call a `Func<Task>` or `Action` if the timeout is not expired, whilst returning a boolean representing whether or not it waited successfully.
+
+There are also synchronous `Lock` and `TryLock` methods available.
+
+If you would like to see how many concurrent requests there are for a semaphore for a given key:
+```csharp
+int myRemainingCount = asyncKeyedLocker.GetRemainingCount(myObject);
+```
+
+If you would like to see the number of remaining threads that can enter the lock for a given key:
+```csharp
+int myCurrentCount = asyncKeyedLocker.GetCurrentCount(myObject);
+```
+
+If you would like to check whether any request is using a specific key:
+```csharp
+bool isInUse = asyncKeyedLocker.IsInUse(myObject);
+```
