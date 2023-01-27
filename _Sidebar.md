@@ -1,4 +1,7 @@
 - [[Home]]
 - [[Installation]]
 - [[How to use]]
-  - [Dependency Injection](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use#dependency-injection)
+  - [Dependency injection](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use#dependency-injection)
+  - [Variable instantiation](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use#variable-instantiation)
+  - [Pooling](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use#pooling)
+  - [Locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use#locking)
