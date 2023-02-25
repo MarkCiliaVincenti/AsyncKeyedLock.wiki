@@ -1,11 +1,11 @@
 - [[Home]]
 - [[Installation]]
-- [[How to use AsyncKeyedLocker (method A, using the underlying ConcurrentDictionary)]]
-  - [Dependency injection](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker-(method-A,-using-the-underlying-ConcurrentDictionary)#dependency-injection)
-  - [Variable instantiation](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker-(method-A,-using-the-underlying-ConcurrentDictionary)#variable-instantiation)
-  - [Pooling](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker-(method-A,-using-the-underlying-ConcurrentDictionary)#pooling)
-  - [Locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker-(method-A,-using-the-underlying-ConcurrentDictionary)#locking)
-- [[How to use StripedAsyncKeyedLocker (method B, using striped locking)]]
-  - [Dependency injection](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker-(method-A,-using-the-underlying-ConcurrentDictionary)#dependency-injection)
-  - [Variable instantiation](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker-(method-A,-using-the-underlying-ConcurrentDictionary)#variable-instantiation)
-  - [Locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker-(method-A,-using-the-underlying-ConcurrentDictionary)#locking)
+- [[How to use AsyncKeyedLocker]]
+  - [Dependency injection](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker#dependency-injection)
+  - [Variable instantiation](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker#variable-instantiation)
+  - [Pooling](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker#pooling)
+  - [Locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker#locking)
+- [[How to use StripedAsyncKeyedLocker]]
+  - [Dependency injection](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-StripedAsyncKeyedLocker#dependency-injection)
+  - [Variable instantiation](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-StripedAsyncKeyedLocker#variable-instantiation)
+  - [Locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-StripedAsyncKeyedLocker#locking)
