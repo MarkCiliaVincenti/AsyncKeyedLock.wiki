@@ -29,4 +29,4 @@ namespace MyNamespace
 }
 ```
 
-There are two methods with a number of overloads: LockAsync, which is an asynchronous method, and Lock which is a synchronous method. They allow for optional passing on of a `CancellationToken`, a timeout in milliseconds and a timeout setting through a `TimeSpan`. Internally this uses a `SemaphoreSlim` so for help with this parameters take a look at the overloaded methods for `WaitAsync` in [Microsoft's documentation for `SemaphoreSlim`](https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim).
+There are two methods with a number of overloads: **LockAsync**, which is an asynchronous method, and **Lock** which is a synchronous method. They allow for optional passing on of a `CancellationToken`, a timeout in milliseconds and a timeout setting through a `TimeSpan`. Internally this uses a `SemaphoreSlim` so for help with this parameters take a look at the overloaded methods for `WaitAsync` in [Microsoft's documentation for `SemaphoreSlim`](https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim).
