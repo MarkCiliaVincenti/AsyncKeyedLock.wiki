@@ -10,3 +10,4 @@
   - [Variable instantiation](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-StripedAsyncKeyedLocker#variable-instantiation)
   - [Locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-StripedAsyncKeyedLocker#locking)
 - [[How to use AsyncNonKeyedLocker]]
+- [[Benchmarks]]
