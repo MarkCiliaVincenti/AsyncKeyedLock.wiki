@@ -17,6 +17,15 @@ namespace MyNamespace
             ...
          }
       }
+
+      public void DoSomethingElseSynchronously()
+      {
+         using (_myLock.Lock())
+         {
+            ...
+         }
+      }
    }
 }
 ```
+
