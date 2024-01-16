@@ -2,20 +2,20 @@ Using AsyncNonKeyedLocker is straightforward. Usually you'd create an instance o
 
 Example usage:
 ```csharp
-using AsyncKeyedLock;
+**using AsyncKeyedLock;**
 
 namespace MyNamespace
 {
    class MyClass
    {
-      private static AsyncNonKeyedLocker _myLock = new AsyncNonKeyedLocker(maxCount: 1);
+**      private static AsyncNonKeyedLocker _myLock = new AsyncNonKeyedLocker(maxCount: 1);**
 
       public async Task DoSomething(CancellationToken cancellationToken)
       {
-         using (_myLock.LockAsync(cancellationToken))
-         {
-            ...
-         }
+**         using (_myLock.LockAsync(cancellationToken))**
+         **{**
+            **...**
+         **}**
       }
    }
 }
