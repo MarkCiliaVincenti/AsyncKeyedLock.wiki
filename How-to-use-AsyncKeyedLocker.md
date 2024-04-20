@@ -101,3 +101,19 @@ If you would like to check whether any request is using a specific key:
 ```csharp
 bool isInUse = asyncKeyedLocker.IsInUse(myObject);
 ```
+
+### Conditional locking
+There are also overloaded methods called `ConditionalLock` and `ConditionalLockAsync` that accept a boolean parameter which, when set to false, will not do any locking. This can be useful either if you have a setting for enabling/disabling locking, or if you are using recursion given that the locks are not inherently reentrant.
+```csharp
+double factorial = Factorial(number);
+
+public static double Factorial(int number, bool isFirst = true)
+{
+  using (await _asyncKeyedLocker.ConditionalLockAsync("test123", isFirst))
+  {
+    if (number == 0)
+      return 1;
+    return number * Factorial(number-1, false);
+  }
+}
+```
