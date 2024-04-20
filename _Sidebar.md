@@ -5,6 +5,7 @@
   - [Variable instantiation](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker#variable-instantiation)
   - [Pooling](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker#pooling)
   - [Locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker#locking)
+  - [Conditional locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncKeyedLocker#conditional-locking)
 - [[How to use StripedAsyncKeyedLocker]]
   - [Dependency injection](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-StripedAsyncKeyedLocker#dependency-injection)
   - [Variable instantiation](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-StripedAsyncKeyedLocker#variable-instantiation)
