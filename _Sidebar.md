@@ -12,4 +12,5 @@
   - [Locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-StripedAsyncKeyedLocker#locking)
   - [Conditional locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-StripedAsyncKeyedLocker#conditional-locking)
 - [[How to use AsyncNonKeyedLocker]]
+  - [Conditional locking](https://github.com/MarkCiliaVincenti/AsyncKeyedLock/wiki/How-to-use-AsyncNonKeyedLocker#conditional-locking)
 - [[Benchmarks]]
