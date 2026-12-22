@@ -29,7 +29,7 @@ If you need to release the lock earlier, simply end the `using` block earlier. *
 
 You may be wondering why, having already acquired a lock, you'd get an exception from `GetHashCode` or `Equals` when disposing of the releaser. Bear in mind that once a key is no longer in use, `AsyncKeyedLocker` needs to remove it from the `ConcurrentDictionary`, and in order to do so it needs to look up the key again.
 
-In 9.0.0-alpha.9, if this lookup throws an exception even just once, subsequent requests for the same key can get stuck retrying the lookup. Specifying a timeout of 0 won't help in this case as the timeout applies to the wait on the semaphore and we haven't got that far yet.
+Since 9.0.0, if this lookup throws an exception even just once, subsequent requests for the same key can get stuck retrying the lookup. Specifying a timeout of 0 won't help in this case as the timeout applies to the wait on the semaphore and we haven't got that far yet.
 
 Make sure that `GetHashCode` and `Equals` don't throw exceptions. This applies both to the key itself and to any `IEqualityComparer<TKey>` you pass on to the constructor. For example, if you need to cancel a request, pass on the `CancellationToken` to `LockAsync` as in the example above. Don't call `ThrowIfCancellationRequested()` from within your comparer.
 
