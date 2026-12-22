@@ -36,6 +36,8 @@ There are also AsyncKeyedLocker<TKey>() constructors which accept the parameters
 
 ### Pooling
 
+**NOTE:** Prior to AsyncKeyedLock 7.0.0, pooling was not enabled by default. Since 7.0.0, the default is a pool size of 20 and an initial fill of 1.
+
 Whenever a lock needs to be acquired for a key that is not currently being processed, an `AsyncKeyedLockReleaser` object needs to exist for that key and added to a `ConcurrentDictionary`. In order to reduce allocations having to create objects only to dispose of them shortly after, `AsyncKeyedLock` allows for object pooling. Whenever a new key is needed, it is taken from the pool (rather than created from scratch). If the pool is empty, a new object is created. This means that **the pool will NOT throttle or limit the number of keys being concurrently processed**. Once a key is no longer in use, the `AsyncKeyedLockReleaser` object is returned back to the pool, unless the pool is already full up.
 
 Usage of the pool can lead to big performance gains, but under some circumstances it can also lead to inferior performance. If the pool is too small, the benefit from using the pool might be outweighed by the extra overhead from the pool itself. If, on the other hand, the pool is too big, then that's a number of objects in memory for nothing, consuming memory.
@@ -65,8 +67,6 @@ var asyncKeyedLocker = new AsyncKeyedLocker<string>(o =>
 	o.PoolInitialFill = 50;
 });
 ```
-
-**NOTE:** Prior to AsyncKeyedLock 7.0.0, pooling was not enabled by default. Since 7.0.0, the default is a pool size of 20 and an initial fill of 1.
 
 ### Locking
 ```csharp
